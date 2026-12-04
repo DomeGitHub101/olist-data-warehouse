@@ -209,6 +209,20 @@ python scripts/run_dbt.py build
 
 ---
 
+## Screenshots
+
+### dbt Lineage Graph (`raw` → `staging` → `intermediate` → `marts` + Tests)
+Full end-to-end lineage across all 9 raw sources, 19 dbt models, singular SQL assertions, and unit tests:
+
+![dbt Lineage Graph](docs/images/dbt-lineage.png)
+
+### Apache Airflow Pipeline Run (`olist_pipeline`)
+End-to-end DAG execution (`load_raw` → `dbt_build_staging` → `dbt_build_marts`) completing with all tasks in `success`:
+
+![Airflow DAG Run Success](docs/images/airflow-dag.png)
+
+---
+
 ## Roadmap
 
 - [ ] Add sample BI dashboard (Metabase / Superset) connected to `marts.mart_monthly_sales` and `marts.fct_orders`.
